@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'bingo-4x4-v1'
+const STORAGE_KEY = 'bingo-3x4-v1'
 
 export function loadCells() {
     try {

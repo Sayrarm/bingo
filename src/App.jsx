@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react'
 import { loadCells, saveCells } from './storage'
 import './App.css'
 
-const SIZE = 4
-const TOTAL = SIZE * SIZE
+const COLS = 3
+const ROWS = 4
+const TOTAL = COLS * ROWS
 
 const initialCells = Array.from({ length: TOTAL }, (_, i) => ({
     id: i,
@@ -19,13 +20,11 @@ export default function App() {
     const [activeId, setActiveId] = useState(null)
     const [draft, setDraft] = useState('')
 
-    // сохраняем при каждом изменении cells
     useEffect(() => {
         saveCells(cells)
     }, [cells])
 
     const openModal = (cell) => {
-        if (cell.free) return
         setActiveId(cell.id)
         setDraft(cell.text)
     }
@@ -58,7 +57,7 @@ export default function App() {
 
     return (
         <div className="app">
-            <h1>Bingo {SIZE}×{SIZE}</h1>
+            <h1>Bingo {COLS}×{ROWS}</h1>
             <p className="hint">
                 Нажми на клетку, чтобы заполнить её · заполнено {filledCount} из {TOTAL}
             </p>
@@ -75,7 +74,7 @@ export default function App() {
 
             <div
                 className="grid"
-                style={{ gridTemplateColumns: `repeat(${SIZE}, 1fr)` }}
+                style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}
             >
                 {cells.map((cell) => (
                     <button
