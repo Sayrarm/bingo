@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { loadCells, saveCells } from './storage'
 import './App.css'
 
 const FREE_INDEX = 4 // центр сетки 3×3
@@ -10,9 +11,15 @@ const initialCells = Array.from({ length: 9 }, (_, i) => ({
 }))
 
 export default function App() {
-    const [cells, setCells] = useState(initialCells)
+    // при первом рендере пробуем взять данные из localStorage
+    const [cells, setCells] = useState(() => loadCells() ?? initialCells)
     const [activeId, setActiveId] = useState(null)
     const [draft, setDraft] = useState('')
+
+    // сохраняем при каждом изменении cells
+    useEffect(() => {
+        saveCells(cells)
+    }, [cells])
 
     const openModal = (cell) => {
         if (cell.free) return
@@ -48,11 +55,11 @@ export default function App() {
                 {cells.map((cell) => (
                     <button
                         key={cell.id}
-                        className={`cell ${cell.free ? 'cell-free' : ''} ${cell.text ? 'cell-filled' : ''}`}
+                        className={`cell ${cell.free ? 'cell-free' : ''} ${cell.text && !cell.free ? 'cell-filled' : ''}`}
                         onClick={() => openModal(cell)}
                         disabled={cell.free}
                     >
-                        {cell.text || (cell.free ? '★' : '')}
+                        {cell.free ? '★' : cell.text}
                     </button>
                 ))}
             </div>
