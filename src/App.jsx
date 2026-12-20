@@ -2,17 +2,20 @@ import { useState, useEffect } from 'react'
 import { loadCells, saveCells } from './storage'
 import './App.css'
 
-const FREE_INDEX = 4 // центр сетки 3×3
+const SIZE = 4
+const TOTAL = SIZE * SIZE
 
-const initialCells = Array.from({ length: 9 }, (_, i) => ({
+const initialCells = Array.from({ length: TOTAL }, (_, i) => ({
     id: i,
-    text: i === FREE_INDEX ? 'FREE' : '',
-    free: i === FREE_INDEX,
+    text: '',
 }))
 
 export default function App() {
-    // при первом рендере пробуем взять данные из localStorage
-    const [cells, setCells] = useState(() => loadCells() ?? initialCells)
+    const [cells, setCells] = useState(() => {
+        const saved = loadCells()
+        if (saved && saved.length === TOTAL) return saved
+        return initialCells
+    })
     const [activeId, setActiveId] = useState(null)
     const [draft, setDraft] = useState('')
 
@@ -39,27 +42,48 @@ export default function App() {
         closeModal()
     }
 
-    const clear = () => {
+    const clearCell = () => {
         setCells((prev) =>
             prev.map((c) => (c.id === activeId ? { ...c, text: '' } : c))
         )
         closeModal()
     }
 
+    const clearAll = () => {
+        if (!confirm('Точно очистить все клетки?')) return
+        setCells(initialCells)
+    }
+
+    const filledCount = cells.filter((c) => c.text).length
+
     return (
         <div className="app">
-            <h1>Bingo 3×3</h1>
-            <p className="hint">Нажми на клетку, чтобы заполнить её</p>
+            <h1>Bingo {SIZE}×{SIZE}</h1>
+            <p className="hint">
+                Нажми на клетку, чтобы заполнить её · заполнено {filledCount} из {TOTAL}
+            </p>
 
-            <div className="grid">
+            <div className="toolbar">
+                <button
+                    className="btn-secondary"
+                    onClick={clearAll}
+                    disabled={filledCount === 0}
+                >
+                    Очистить всё
+                </button>
+            </div>
+
+            <div
+                className="grid"
+                style={{ gridTemplateColumns: `repeat(${SIZE}, 1fr)` }}
+            >
                 {cells.map((cell) => (
                     <button
                         key={cell.id}
-                        className={`cell ${cell.free ? 'cell-free' : ''} ${cell.text && !cell.free ? 'cell-filled' : ''}`}
+                        className={`cell ${cell.text ? 'cell-filled' : ''}`}
                         onClick={() => openModal(cell)}
-                        disabled={cell.free}
                     >
-                        {cell.free ? '★' : cell.text}
+                        {cell.text}
                     </button>
                 ))}
             </div>
@@ -76,7 +100,7 @@ export default function App() {
                             rows={4}
                         />
                         <div className="actions">
-                            <button className="btn-secondary" onClick={clear}>
+                            <button className="btn-secondary" onClick={clearCell}>
                                 Очистить
                             </button>
                             <button className="btn-secondary" onClick={closeModal}>
