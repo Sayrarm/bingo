@@ -261,8 +261,43 @@ h1 {
 }
 
 .btn-primary:hover,
-.btn-secondary:hover {
+.btn-secondary:hover,
+.clear-all:hover,
+.scrn-btn:hover {
   opacity: 0.85;
+}
+
+/* режим зачёркивания */
+.mode-active {
+    background: #f02f17;
+    color: #fff;
+}
+
+.cell-crossed {
+    position: relative;
+}
+
+.cell-crossed::before,
+.cell-crossed::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    background: #f02f17;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.cell-crossed::before {
+    width: 80%;
+    height: 4px;
+    transform: rotate(45deg);
+}
+
+.cell-crossed::after {
+    width: 80%;
+    height: 4px;
+    transform: rotate(-45deg);
 }
 
 @media (max-width: 380px) {

@@ -11,7 +11,8 @@ const TOTAL = COLS * ROWS
 const initialCells = Array.from({ length: TOTAL }, (_, i) => ({
     id: i,
     text: '',
-    image: null, // { id, src, label } | null
+    image: null,
+    crossed: false,
 }))
 
 function fontSizeFor(text) {
@@ -26,18 +27,35 @@ function fontSizeFor(text) {
 export default function App() {
     const [cells, setCells] = useState(() => {
         const saved = loadCells()
-        if (saved && saved.length === TOTAL) return saved
+        if (saved && saved.length === TOTAL) {
+            // подстраховка: у старых данных может не быть поля crossed
+            return saved.map((c) => ({ ...c, crossed: c.crossed ?? false }))
+        }
         return initialCells
     })
     const [activeId, setActiveId] = useState(null)
     const [draft, setDraft] = useState('')
     const [draftImage, setDraftImage] = useState(null)
-    const [mode, setMode] = useState('text') // 'text' | 'image'
+    const [mode, setMode] = useState('text')
+    const [crossMode, setCrossMode] = useState(false)
     const gridRef = useRef(null)
 
     useEffect(() => {
         saveCells(cells)
     }, [cells])
+
+    const handleCellClick = (cell) => {
+        if (crossMode) {
+            // режим зачёркивания: переключаем crossed, модалку не открываем
+            setCells((prev) =>
+                prev.map((c) =>
+                    c.id === cell.id ? { ...c, crossed: !c.crossed } : c
+                )
+            )
+            return
+        }
+        openModal(cell)
+    }
 
     const openModal = (cell) => {
         setActiveId(cell.id)
@@ -67,7 +85,7 @@ export default function App() {
 
     const clearCell = () => {
         setCells((prev) =>
-            prev.map((c) => (c.id === activeId ? { ...c, text: '', image: null } : c))
+            prev.map((c) => (c.id === activeId ? { ...c, text: '', image: null, crossed: false } : c))
         )
         closeModal()
     }
@@ -75,6 +93,7 @@ export default function App() {
     const clearAll = () => {
         if (!confirm('Точно очистить все клетки?')) return
         setCells(initialCells)
+        setCrossMode(false)
     }
 
     const filledCount = cells.filter((c) => c.text || c.image).length
@@ -93,8 +112,8 @@ export default function App() {
                     {cells.map((cell) => (
                         <button
                             key={cell.id}
-                            className={`cell ${cell.text || cell.image ? 'cell-filled' : ''} ${cell.image ? 'cell-has-image' : ''}`}
-                            onClick={() => openModal(cell)}
+                            className={`cell ${cell.text || cell.image ? 'cell-filled' : ''} ${cell.image ? 'cell-has-image' : ''} ${cell.crossed ? 'cell-crossed' : ''}`}
+                            onClick={() => handleCellClick(cell)}
                             style={{ fontSize: cell.text ? fontSizeFor(cell.text) : undefined }}
                         >
                             {cell.image ? (
@@ -108,6 +127,13 @@ export default function App() {
             </div>
 
             <div className="toolbar">
+                <button
+                    className={`clear-all ${crossMode ? 'mode-active' : ''}`}
+                    onClick={() => setCrossMode((v) => !v)}
+                >
+                    {crossMode ? 'Выйти из зачёркивания' : 'Зачеркнуть ячейку'}
+                </button>
+
                 <button
                     className="clear-all"
                     onClick={clearAll}

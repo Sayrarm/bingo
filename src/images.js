@@ -12,4 +12,5 @@ export const IMAGES = [
     { id: '11', src: `${import.meta.env.BASE_URL}images/peregovory_lads_agadxhcaai5wyeg.png`, label: '11' },
     { id: '12', src: `${import.meta.env.BASE_URL}images/peregovory_lads_agadxnoaaukuyug.png`, label: '12' },
     { id: '13', src: `${import.meta.env.BASE_URL}images/peregovory_lads_agad3mwaala5iuk.png`, label: '13' },
+    { id: '14', src: `${import.meta.env.BASE_URL}images/peregovory_lads_agadxgwaat88gek.png`, label: '14' },
 ]
