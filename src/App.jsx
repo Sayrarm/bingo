@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { loadCells, saveCells } from './storage'
+import { IMAGES } from './images'
 import './App.css'
 
 const COLS = 3
@@ -9,6 +10,7 @@ const TOTAL = COLS * ROWS
 const initialCells = Array.from({ length: TOTAL }, (_, i) => ({
     id: i,
     text: '',
+    image: null, // { id, src, label } | null
 }))
 
 function fontSizeFor(text) {
@@ -28,6 +30,8 @@ export default function App() {
     })
     const [activeId, setActiveId] = useState(null)
     const [draft, setDraft] = useState('')
+    const [draftImage, setDraftImage] = useState(null)
+    const [mode, setMode] = useState('text') // 'text' | 'image'
 
     useEffect(() => {
         saveCells(cells)
@@ -36,23 +40,32 @@ export default function App() {
     const openModal = (cell) => {
         setActiveId(cell.id)
         setDraft(cell.text)
+        setDraftImage(cell.image)
+        setMode(cell.image ? 'image' : 'text')
     }
 
     const closeModal = () => {
         setActiveId(null)
         setDraft('')
+        setDraftImage(null)
     }
 
     const save = () => {
         setCells((prev) =>
-            prev.map((c) => (c.id === activeId ? { ...c, text: draft.trim() } : c))
+            prev.map((c) => {
+                if (c.id !== activeId) return c
+                if (mode === 'image') {
+                    return { ...c, text: '', image: draftImage }
+                }
+                return { ...c, text: draft.trim(), image: null }
+            })
         )
         closeModal()
     }
 
     const clearCell = () => {
         setCells((prev) =>
-            prev.map((c) => (c.id === activeId ? { ...c, text: '' } : c))
+            prev.map((c) => (c.id === activeId ? { ...c, text: '', image: null } : c))
         )
         closeModal()
     }
@@ -62,14 +75,12 @@ export default function App() {
         setCells(initialCells)
     }
 
-    const filledCount = cells.filter((c) => c.text).length
+    const filledCount = cells.filter((c) => c.text || c.image).length
 
     return (
         <div className="app">
             <h1>BINGO</h1>
-            <p className="hint">
-                Нажми на клетку, чтобы заполнить её
-            </p>
+            <p className="hint">Нажми на клетку, чтобы заполнить её</p>
 
             <div className="toolbar">
                 <button
@@ -88,11 +99,15 @@ export default function App() {
                 {cells.map((cell) => (
                     <button
                         key={cell.id}
-                        className={`cell ${cell.text ? 'cell-filled' : ''}`}
+                        className={`cell ${cell.text || cell.image ? 'cell-filled' : ''}`}
                         onClick={() => openModal(cell)}
                         style={{ fontSize: cell.text ? fontSizeFor(cell.text) : undefined }}
                     >
-                        {cell.text}
+                        {cell.image ? (
+                            <img src={cell.image.src} alt={cell.image.label} className="cell-image" />
+                        ) : (
+                            cell.text
+                        )}
                     </button>
                 ))}
             </div>
@@ -101,13 +116,32 @@ export default function App() {
                 <div className="overlay" onClick={closeModal}>
                     <div className="modal" onClick={(e) => e.stopPropagation()}>
                         <h2>Заполнить клетку</h2>
-                        <textarea
-                            autoFocus
-                            value={draft}
-                            onChange={(e) => setDraft(e.target.value)}
-                            placeholder="Напиши что-нибудь..."
-                            rows={4}
-                        />
+
+                        {mode === 'text' && (
+                            <textarea
+                                autoFocus
+                                value={draft}
+                                onChange={(e) => setDraft(e.target.value)}
+                                placeholder="Напиши что-нибудь..."
+                                rows={4}
+                            />
+                        )}
+
+                        {mode === 'image' && (
+                            <div className="image-picker">
+                                {IMAGES.map((img) => (
+                                    <button
+                                        key={img.id}
+                                        className={`image-option ${draftImage?.id === img.id ? 'image-option-selected' : ''}`}
+                                        onClick={() => setDraftImage(img)}
+                                        title={img.label}
+                                    >
+                                        <img src={img.src} alt={img.label} />
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+
                         <div className="actions">
                             <button className="btn-secondary" onClick={clearCell}>
                                 Очистить
@@ -117,6 +151,12 @@ export default function App() {
                             </button>
                             <button className="btn-primary" onClick={save}>
                                 Сохранить
+                            </button>
+                            <button
+                                className="btn-secondary"
+                                onClick={() => setMode('image')}
+                            >
+                                Картинка
                             </button>
                         </div>
                     </div>
