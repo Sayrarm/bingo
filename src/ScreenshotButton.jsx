@@ -12,16 +12,27 @@ export default function ScreenshotButton({ targetRef, fileName = 'bingo.png' }) 
             const node = targetRef.current
             const rect = node.getBoundingClientRect()
 
+            await Promise.all(
+                Array.from(node.querySelectorAll('img')).map((img) =>
+                    img.complete
+                        ? Promise.resolve()
+                        : new Promise((res) => {
+                            img.onload = res
+                            img.onerror = res
+                        })
+                )
+            )
+
             const dataUrl = await toPng(node, {
                 cacheBust: true,
                 pixelRatio: 2,
-                backgroundColor: '#f5f5f7',
+                backgroundColor: '#cc3f47',
                 width: rect.width,
                 height: rect.height,
                 style: {
-                    // фиксируем размеры и сбрасываем внешние отступы
                     margin: '0',
                     transform: 'none',
+                    width: `${rect.width}px`,
                 },
             })
 
