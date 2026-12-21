@@ -80,29 +80,31 @@ export default function App() {
     const filledCount = cells.filter((c) => c.text || c.image).length
 
     return (
-        <div className="app" ref={gridRef}>
+        <div className="app">
             <p className="hint">Нажми на клетку, чтобы заполнить её</p>
 
-            <h1>BINGO</h1>
+            <div ref={gridRef} className="capture-area">
+                <h1>BINGO</h1>
 
-            <div
-                className="grid"
-                style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}
-            >
-                {cells.map((cell) => (
-                    <button
-                        key={cell.id}
-                        className={`cell ${cell.text || cell.image ? 'cell-filled' : ''} ${cell.image ? 'cell-has-image' : ''}`}
-                        onClick={() => openModal(cell)}
-                        style={{ fontSize: cell.text ? fontSizeFor(cell.text) : undefined }}
-                    >
-                        {cell.image ? (
-                            <img src={cell.image.src} alt={cell.image.label} className="cell-image" />
-                        ) : (
-                            cell.text
-                        )}
-                    </button>
-                ))}
+                <div
+                    className="grid"
+                    style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}
+                >
+                    {cells.map((cell) => (
+                        <button
+                            key={cell.id}
+                            className={`cell ${cell.text || cell.image ? 'cell-filled' : ''} ${cell.image ? 'cell-has-image' : ''}`}
+                            onClick={() => openModal(cell)}
+                            style={{ fontSize: cell.text ? fontSizeFor(cell.text) : undefined }}
+                        >
+                            {cell.image ? (
+                                <img src={cell.image.src} alt={cell.image.label} className="cell-image" />
+                            ) : (
+                                cell.text
+                            )}
+                        </button>
+                    ))}
+                </div>
             </div>
 
             <div className="toolbar">

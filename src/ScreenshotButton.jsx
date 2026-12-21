@@ -10,7 +10,8 @@ export default function ScreenshotButton({ targetRef, fileName = 'bingo.png' }) 
 
         try {
             const node = targetRef.current
-            const rect = node.getBoundingClientRect()
+            const width = node.scrollWidth
+            const height = node.scrollHeight
 
             await Promise.all(
                 Array.from(node.querySelectorAll('img')).map((img) =>
@@ -27,12 +28,13 @@ export default function ScreenshotButton({ targetRef, fileName = 'bingo.png' }) 
                 cacheBust: true,
                 pixelRatio: 2,
                 backgroundColor: '#cc3f47',
-                width: rect.width,
-                height: rect.height,
+                width,
+                height,
                 style: {
                     margin: '0',
                     transform: 'none',
-                    width: `${rect.width}px`,
+                    width: `${width}px`,
+                    height: `${height}px`,
                 },
             })
 

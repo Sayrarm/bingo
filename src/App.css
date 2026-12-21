@@ -55,6 +55,29 @@ body {
           43px 47px;
 }
 
+.capture-area {
+  display: inline-block;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #cc3f47;
+  background-image:
+          radial-gradient(circle at 30% 40%, #df878c 0 1.5px, rgba(223, 135, 140, 0.35) 2.5px, transparent 7px),
+          radial-gradient(circle at 80% 70%, #df878c 0 1.2px, rgba(223, 135, 140, 0.25) 2px, transparent 5px),
+          radial-gradient(circle at 70% 20%, #df878c 0 1px, transparent 1.6px),
+          radial-gradient(circle at 15% 75%, #df878c 0 1px, transparent 1.6px),
+          radial-gradient(circle at 45% 10%, rgba(223, 135, 140, 0.8) 0 0.8px, transparent 1.4px),
+          radial-gradient(circle at 55% 60%, rgba(223, 135, 140, 0.7) 0 0.7px, transparent 1.2px),
+          radial-gradient(circle at 85% 35%, rgba(223, 135, 140, 0.6) 0 0.6px, transparent 1.1px);
+  background-size:
+          263px 229px,
+          197px 173px,
+          137px 119px,
+          97px 113px,
+          79px 71px,
+          61px 67px,
+          43px 47px;
+}
+
 h1 {
   margin-bottom: 30px;
   font-size: 50px;
