@@ -85,7 +85,7 @@ h1 {
 
   color: #1e293b;
   border: 8px solid transparent;
-  border-radius: 15px;
+  border-radius: 20px;
   /* the fill covers the padding box, the gradient shows through the transparent border */
   background:
           linear-gradient(#ffffff, #ffffff) padding-box,
@@ -134,7 +134,58 @@ h1 {
 }
 
 .modal textarea:focus {
-  border-color: #0071e3;
+  border-color: #f02f17;
+}
+
+/* картинка в клетке */
+.cell-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cell-has-image {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* сетка выбора картинок */
+.image-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.image-option {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #f5f5f7;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.15s;
+}
+
+.image-option img {
+  width: 66px;
+  height: 66px;
+  object-fit: cover;
+  display: block;
+}
+
+.image-option:hover {
+  border-color: #17f029;
+  transform: scale(1.05);
+}
+
+.image-option-selected {
+  border-color: #17f029;
+  box-shadow: 0 0 0 2px rgb(23 227 0 / 0.3);
 }
 
 .actions {
@@ -156,7 +207,7 @@ h1 {
 }
 
 .btn-primary {
-  background: #0071e3;
+  background: #f02f17;
   color: #fff;
 }
 
@@ -177,7 +228,6 @@ h1 {
 
   .cell {
     font-size: 0.75rem;
-    border-radius: 12px;
   }
 }
 

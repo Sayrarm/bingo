@@ -99,7 +99,7 @@ export default function App() {
                 {cells.map((cell) => (
                     <button
                         key={cell.id}
-                        className={`cell ${cell.text || cell.image ? 'cell-filled' : ''}`}
+                        className={`cell ${cell.text || cell.image ? 'cell-filled' : ''} ${cell.image ? 'cell-has-image' : ''}`}
                         onClick={() => openModal(cell)}
                         style={{ fontSize: cell.text ? fontSizeFor(cell.text) : undefined }}
                     >
@@ -154,9 +154,9 @@ export default function App() {
                             </button>
                             <button
                                 className="btn-secondary"
-                                onClick={() => setMode('image')}
+                                onClick={() => setMode(mode === 'image' ? 'text' : 'image')}
                             >
-                                Картинка
+                                {mode === 'image' ? 'Текст' : 'Картинка'}
                             </button>
                         </div>
                     </div>
