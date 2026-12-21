@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { loadCells, saveCells } from './storage'
 import { IMAGES } from './images'
 import './App.css'
+import ScreenshotButton from './ScreenshotButton'
 
 const COLS = 3
 const ROWS = 4
@@ -32,6 +33,7 @@ export default function App() {
     const [draft, setDraft] = useState('')
     const [draftImage, setDraftImage] = useState(null)
     const [mode, setMode] = useState('text') // 'text' | 'image'
+    const gridRef = useRef(null)
 
     useEffect(() => {
         saveCells(cells)
@@ -78,19 +80,10 @@ export default function App() {
     const filledCount = cells.filter((c) => c.text || c.image).length
 
     return (
-        <div className="app">
-            <h1>BINGO</h1>
+        <div className="app" ref={gridRef}>
             <p className="hint">Нажми на клетку, чтобы заполнить её</p>
 
-            <div className="toolbar">
-                <button
-                    className="btn-secondary"
-                    onClick={clearAll}
-                    disabled={filledCount === 0}
-                >
-                    Очистить всё
-                </button>
-            </div>
+            <h1>BINGO</h1>
 
             <div
                 className="grid"
@@ -110,6 +103,18 @@ export default function App() {
                         )}
                     </button>
                 ))}
+            </div>
+
+            <div className="toolbar">
+                <button
+                    className="clear-all"
+                    onClick={clearAll}
+                    disabled={filledCount === 0}
+                >
+                    Очистить всё
+                </button>
+
+                <ScreenshotButton targetRef={gridRef} fileName="bingo.png" />
             </div>
 
             {activeId !== null && (

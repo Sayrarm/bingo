@@ -1,0 +1,45 @@
+import { useCallback, useRef } from 'react'
+import { toPng } from 'html-to-image'
+
+export default function ScreenshotButton({ targetRef, fileName = 'bingo.png' }) {
+    const isCapturing = useRef(false)
+
+    const handleCapture = useCallback(async () => {
+        if (!targetRef.current || isCapturing.current) return
+        isCapturing.current = true
+
+        try {
+            const node = targetRef.current
+            const rect = node.getBoundingClientRect()
+
+            const dataUrl = await toPng(node, {
+                cacheBust: true,
+                pixelRatio: 2,
+                backgroundColor: '#f5f5f7',
+                width: rect.width,
+                height: rect.height,
+                style: {
+                    // фиксируем размеры и сбрасываем внешние отступы
+                    margin: '0',
+                    transform: 'none',
+                },
+            })
+
+            const link = document.createElement('a')
+            link.download = fileName
+            link.href = dataUrl
+            link.click()
+        } catch (err) {
+            console.error('Ошибка скриншота:', err)
+            alert('Не удалось сделать скриншот')
+        } finally {
+            isCapturing.current = false
+        }
+    }, [targetRef, fileName])
+
+    return (
+        <button className="scrn-btn" onClick={handleCapture}>
+            Сохранить скриншот
+        </button>
+    )
+}

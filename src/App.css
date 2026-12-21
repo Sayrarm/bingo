@@ -35,15 +35,36 @@ body {
   margin: 0 auto;
   padding: 24px 16px;
   text-align: center;
+
+  --bg: #cc3f47;
+  --fg: #df878c;
+  --size: 100px;
+
+  background-color: var(--bg);
+  background-image:
+          radial-gradient(circle at 30% 40%, var(--fg) 0 1.5px, color-mix(in srgb, var(--fg) 35%, transparent) 2.5px, transparent 7px),
+          radial-gradient(circle at 80% 70%, var(--fg) 0 1.2px, color-mix(in srgb, var(--fg) 25%, transparent) 2px, transparent 5px),
+          radial-gradient(circle at 70% 20%, var(--fg) 0 1px, transparent 1.6px),
+          radial-gradient(circle at 15% 75%, var(--fg) 0 1px, transparent 1.6px),
+          radial-gradient(circle at 45% 10%, color-mix(in srgb, var(--fg) 80%, transparent) 0 0.8px, transparent 1.4px),
+          radial-gradient(circle at 55% 60%, color-mix(in srgb, var(--fg) 70%, transparent) 0 0.7px, transparent 1.2px),
+          radial-gradient(circle at 85% 35%, color-mix(in srgb, var(--fg) 60%, transparent) 0 0.6px, transparent 1.1px);
+  background-size:
+          calc(var(--size) * 2.63) calc(var(--size) * 2.29),
+          calc(var(--size) * 1.97) calc(var(--size) * 1.73),
+          calc(var(--size) * 1.37) calc(var(--size) * 1.19),
+          calc(var(--size) * 0.97) calc(var(--size) * 1.13),
+          calc(var(--size) * 0.79) calc(var(--size) * 0.71),
+          calc(var(--size) * 0.61) calc(var(--size) * 0.67),
+          calc(var(--size) * 0.43) calc(var(--size) * 0.47);
 }
 
 h1 {
-  margin: 0 0 8px;
+  margin-bottom: 30px;
   font-size: 50px;
 }
 
 .hint {
-  margin: 20px 0;
   color: black;
   font-size: 20px;
 }
@@ -51,7 +72,7 @@ h1 {
 .toolbar {
   display: flex;
   justify-content: center;
-  margin-bottom: 16px;
+  gap: 5px;
 }
 
 .toolbar .btn-secondary:disabled {
@@ -196,7 +217,9 @@ h1 {
 }
 
 .btn-primary,
-.btn-secondary {
+.btn-secondary,
+.clear-all,
+.scrn-btn {
   padding: 5px 5px;
   border-radius: 10px;
   border: none;
@@ -204,6 +227,11 @@ h1 {
   font-weight: 500;
   cursor: pointer;
   transition: opacity 0.15s;
+}
+
+.clear-all,
+.scrn-btn {
+  margin-top: 10px;
 }
 
 .btn-primary {
