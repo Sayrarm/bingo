@@ -11,6 +11,15 @@ const initialCells = Array.from({ length: TOTAL }, (_, i) => ({
     text: '',
 }))
 
+function fontSizeFor(text) {
+    const len = text.length
+    if (len <= 12) return '1.5rem'
+    if (len <= 24) return '1rem'
+    if (len <= 40) return '0.8rem'
+    if (len <= 60) return '0.7rem'
+    return '0.65rem'
+}
+
 export default function App() {
     const [cells, setCells] = useState(() => {
         const saved = loadCells()
@@ -57,9 +66,9 @@ export default function App() {
 
     return (
         <div className="app">
-            <h1>Bingo {COLS}×{ROWS}</h1>
+            <h1>BINGO</h1>
             <p className="hint">
-                Нажми на клетку, чтобы заполнить её · заполнено {filledCount} из {TOTAL}
+                Нажми на клетку, чтобы заполнить её
             </p>
 
             <div className="toolbar">
@@ -81,6 +90,7 @@ export default function App() {
                         key={cell.id}
                         className={`cell ${cell.text ? 'cell-filled' : ''}`}
                         onClick={() => openModal(cell)}
+                        style={{ fontSize: cell.text ? fontSizeFor(cell.text) : undefined }}
                     >
                         {cell.text}
                     </button>
