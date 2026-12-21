@@ -235,7 +235,8 @@ h1 {
 .btn-primary,
 .btn-secondary,
 .clear-all,
-.scrn-btn {
+.scrn-btn,
+.upload-btn {
   padding: 5px 5px;
   border-radius: 10px;
   border: none;
@@ -255,15 +256,22 @@ h1 {
   color: #fff;
 }
 
-.btn-secondary {
+.btn-secondary,
+.upload-btn {
   background: #f5f5f7;
   color: #1d1d1f;
+}
+
+.upload-btn {
+    display: inline-block;
+    margin-top: 20px;
 }
 
 .btn-primary:hover,
 .btn-secondary:hover,
 .clear-all:hover,
-.scrn-btn:hover {
+.scrn-btn:hover,
+.upload-btn:hover {
   opacity: 0.85;
 }
 

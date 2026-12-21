@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { loadCells, saveCells } from './storage'
-import { IMAGES } from './images'
+import {fileToCompressedDataUrl, IMAGES} from './images'
 import './App.css'
 import ScreenshotButton from './ScreenshotButton'
 
@@ -96,6 +96,25 @@ export default function App() {
         setCrossMode(false)
     }
 
+    const handleFileChange = async (e) => {
+        const file = e.target.files?.[0]
+        if (!file) return
+        try {
+            const dataUrl = await fileToCompressedDataUrl(file)
+            setDraftImage({
+                id: `upload-${Date.now()}`,
+                src: dataUrl,
+                label: file.name,
+            })
+        } catch (err) {
+            console.error(err)
+            alert('Не удалось загрузить картинку')
+        } finally {
+            // сбрасываем input, чтобы можно было выбрать тот же файл повторно
+            e.target.value = ''
+        }
+    }
+
     const filledCount = cells.filter((c) => c.text || c.image).length
 
     return (
@@ -161,18 +180,41 @@ export default function App() {
                         )}
 
                         {mode === 'image' && (
-                            <div className="image-picker">
-                                {IMAGES.map((img) => (
-                                    <button
-                                        key={img.id}
-                                        className={`image-option ${draftImage?.id === img.id ? 'image-option-selected' : ''}`}
-                                        onClick={() => setDraftImage(img)}
-                                        title={img.label}
-                                    >
-                                        <img src={img.src} alt={img.label} />
-                                    </button>
-                                ))}
-                            </div>
+                            <>
+                                <div className="image-picker">
+                                    {IMAGES.map((img) => (
+                                        <button
+                                            key={img.id}
+                                            className={`image-option ${draftImage?.id === img.id ? 'image-option-selected' : ''}`}
+                                            onClick={() => setDraftImage(img)}
+                                            title={img.label}
+                                        >
+                                            <img src={img.src} alt={img.label} />
+                                        </button>
+                                    ))}
+
+                                    {/* своя картинка — в конце списка */}
+                                    {draftImage && !IMAGES.some((img) => img.id === draftImage.id) && (
+                                        <button
+                                            className="image-option image-option-selected"
+                                            onClick={() => setDraftImage(draftImage)}
+                                            title={draftImage.label}
+                                        >
+                                            <img src={draftImage.src} alt={draftImage.label} />
+                                        </button>
+                                    )}
+                                </div>
+
+                                <label className="upload-btn">
+                                    Выбрать из галереи
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        onChange={handleFileChange}
+                                        hidden
+                                    />
+                                </label>
+                            </>
                         )}
 
                         <div className="actions">
