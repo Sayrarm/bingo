@@ -1,0 +1,46 @@
+.toolbar {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.clearAll,
+.scrnBtn,
+.uploadBtn,
+.btnPrimary,
+.btnSecondary {
+    padding: 5px 5px;
+    border-radius: 10px;
+    border: none;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.clearAll,
+.scrnBtn {
+    margin-top: 10px;
+}
+
+.btnPrimary {
+    background: #f02f17;
+    color: #fff;
+}
+
+.btnSecondary {
+    background: #f5f5f7;
+    color: #1d1d1f;
+}
+
+.clearAll:hover,
+.scrnBtn:hover,
+.btnPrimary:hover,
+.btnSecondary:hover {
+    opacity: 0.85;
+}
+
+.modeActive {
+    background: #f02f17;
+    color: #fff;
+}

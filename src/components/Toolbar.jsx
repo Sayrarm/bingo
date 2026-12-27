@@ -1,4 +1,5 @@
 import ScreenshotButton from './ScreenshotButton.jsx'
+import styles from './Toolbar.module.css'
 
 export default function Toolbar({
                                     crossMode,
@@ -8,16 +9,16 @@ export default function Toolbar({
                                     gridRef,
                                 }) {
     return (
-        <div className="toolbar">
+        <div className={styles.toolbar}>
             <button
-                className={`clear-all ${crossMode ? 'mode-active' : ''}`}
+                className={`${styles.clearAll} ${crossMode ? styles.modeActive : ''}`}
                 onClick={onToggleCrossMode}
             >
                 {crossMode ? 'Выйти из зачёркивания' : 'Зачеркнуть ячейку'}
             </button>
 
             <button
-                className="clear-all"
+                className={styles.clearAll}
                 onClick={onClearAll}
                 disabled={filledCount === 0}
             >

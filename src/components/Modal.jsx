@@ -1,3 +1,5 @@
+import styles from './Modal.module.css'
+
 export default function Modal({
                                   mode,
                                   setMode,
@@ -12,8 +14,8 @@ export default function Modal({
                                   onClose,
                               }) {
     return (
-        <div className="overlay" onClick={onClose}>
-            <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <div className={styles.overlay} onClick={onClose}>
+            <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
                 <h2>Заполнить клетку</h2>
 
                 {mode === 'text' && (
@@ -28,11 +30,11 @@ export default function Modal({
 
                 {mode === 'image' && (
                     <>
-                        <div className="image-picker">
+                        <div className={styles.imagePicker}>
                             {gallery.map((img) => (
                                 <button
                                     key={img.id}
-                                    className={`image-option ${draftImage?.id === img.id ? 'image-option-selected' : ''}`}
+                                    className={`${styles.imageOption} ${draftImage?.id === img.id ? styles.imageOptionSelected : ''}`}
                                     onClick={() => setDraftImage(img)}
                                     title={img.label}
                                 >
@@ -41,7 +43,7 @@ export default function Modal({
                             ))}
                         </div>
 
-                        <label className="upload-btn">
+                        <label className={styles.uploadBtn}>
                             Выбрать из галереи
                             <input
                                 type="file"
@@ -53,18 +55,18 @@ export default function Modal({
                     </>
                 )}
 
-                <div className="actions">
-                    <button className="btn-secondary" onClick={onClear}>
+                <div className={styles.actions}>
+                    <button className={styles.btnSecondary} onClick={onClear}>
                         Очистить
                     </button>
-                    <button className="btn-secondary" onClick={onClose}>
+                    <button className={styles.btnSecondary} onClick={onClose}>
                         Отмена
                     </button>
-                    <button className="btn-primary" onClick={onSave}>
+                    <button className={styles.btnPrimary} onClick={onSave}>
                         Сохранить
                     </button>
                     <button
-                        className="btn-secondary"
+                        className={styles.btnSecondary}
                         onClick={() => setMode(mode === 'image' ? 'text' : 'image')}
                     >
                         {mode === 'image' ? 'Текст' : 'Картинка'}

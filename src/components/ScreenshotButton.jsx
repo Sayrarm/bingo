@@ -1,5 +1,6 @@
 import { useCallback, useRef } from 'react'
 import { toPng } from 'html-to-image'
+import styles from './ScreenshotButton.module.css'
 
 export default function ScreenshotButton({ targetRef, fileName = 'bingo.png' }) {
     const isCapturing = useRef(false)
@@ -51,7 +52,7 @@ export default function ScreenshotButton({ targetRef, fileName = 'bingo.png' }) 
     }, [targetRef, fileName])
 
     return (
-        <button className="scrn-btn" onClick={handleCapture}>
+        <button className={styles.scrnBtn} onClick={handleCapture}>
             Сохранить скриншот
         </button>
     )

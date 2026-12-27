@@ -1,323 +1,66 @@
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: "Nunito", sans-serif;
-  font-weight: 600;
-  color: #1d1d1f;
+    margin: 0;
+    font-family: "Nunito", sans-serif;
+    font-weight: 600;
+    color: #1d1d1f;
 
-  --bg: #cc3f47;
-  --fg: #df878c;
-  --size: 100px;
-  background-color: var(--bg);
-  background-image:
-          radial-gradient(circle at 30% 40%, var(--fg) 0 1.5px, color-mix(in srgb, var(--fg) 35%, transparent) 2.5px, transparent 7px),
-          radial-gradient(circle at 80% 70%, var(--fg) 0 1.2px, color-mix(in srgb, var(--fg) 25%, transparent) 2px, transparent 5px),
-          radial-gradient(circle at 70% 20%, var(--fg) 0 1px, transparent 1.6px),
-          radial-gradient(circle at 15% 75%, var(--fg) 0 1px, transparent 1.6px),
-          radial-gradient(circle at 45% 10%, color-mix(in srgb, var(--fg) 80%, transparent) 0 0.8px, transparent 1.4px),
-          radial-gradient(circle at 55% 60%, color-mix(in srgb, var(--fg) 70%, transparent) 0 0.7px, transparent 1.2px),
-          radial-gradient(circle at 85% 35%, color-mix(in srgb, var(--fg) 60%, transparent) 0 0.6px, transparent 1.1px);
-  background-size:
-          calc(var(--size) * 2.63) calc(var(--size) * 2.29),
-          calc(var(--size) * 1.97) calc(var(--size) * 1.73),
-          calc(var(--size) * 1.37) calc(var(--size) * 1.19),
-          calc(var(--size) * 0.97) calc(var(--size) * 1.13),
-          calc(var(--size) * 0.79) calc(var(--size) * 0.71),
-          calc(var(--size) * 0.61) calc(var(--size) * 0.67),
-          calc(var(--size) * 0.43) calc(var(--size) * 0.47);
+    --bg: #cc3f47;
+    --fg: #df878c;
+    --size: 100px;
+    background-color: var(--bg);
+    background-image:
+            radial-gradient(circle at 30% 40%, var(--fg) 0 1.5px, color-mix(in srgb, var(--fg) 35%, transparent) 2.5px, transparent 7px),
+            radial-gradient(circle at 80% 70%, var(--fg) 0 1.2px, color-mix(in srgb, var(--fg) 25%, transparent) 2px, transparent 5px),
+            radial-gradient(circle at 70% 20%, var(--fg) 0 1px, transparent 1.6px),
+            radial-gradient(circle at 15% 75%, var(--fg) 0 1px, transparent 1.6px),
+            radial-gradient(circle at 45% 10%, color-mix(in srgb, var(--fg) 80%, transparent) 0 0.8px, transparent 1.4px),
+            radial-gradient(circle at 55% 60%, color-mix(in srgb, var(--fg) 70%, transparent) 0 0.7px, transparent 1.2px),
+            radial-gradient(circle at 85% 35%, color-mix(in srgb, var(--fg) 60%, transparent) 0 0.6px, transparent 1.1px);
+    background-size:
+            calc(var(--size) * 2.63) calc(var(--size) * 2.29),
+            calc(var(--size) * 1.97) calc(var(--size) * 1.73),
+            calc(var(--size) * 1.37) calc(var(--size) * 1.19),
+            calc(var(--size) * 0.97) calc(var(--size) * 1.13),
+            calc(var(--size) * 0.79) calc(var(--size) * 0.71),
+            calc(var(--size) * 0.61) calc(var(--size) * 0.67),
+            calc(var(--size) * 0.43) calc(var(--size) * 0.47);
 }
 
 .app {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 24px 5px;
-  text-align: center;
-
-  background-color: #cc3f47;
-  background-image:
-          radial-gradient(circle at 30% 40%, #df878c 0 1.5px, rgba(223, 135, 140, 0.35) 2.5px, transparent 7px),
-          radial-gradient(circle at 80% 70%, #df878c 0 1.2px, rgba(223, 135, 140, 0.25) 2px, transparent 5px),
-          radial-gradient(circle at 70% 20%, #df878c 0 1px, transparent 1.6px),
-          radial-gradient(circle at 15% 75%, #df878c 0 1px, transparent 1.6px),
-          radial-gradient(circle at 45% 10%, rgba(223, 135, 140, 0.8) 0 0.8px, transparent 1.4px),
-          radial-gradient(circle at 55% 60%, rgba(223, 135, 140, 0.7) 0 0.7px, transparent 1.2px),
-          radial-gradient(circle at 85% 35%, rgba(223, 135, 140, 0.6) 0 0.6px, transparent 1.1px);
-  background-size:
-          263px 229px,
-          197px 173px,
-          137px 119px,
-          97px 113px,
-          79px 71px,
-          61px 67px,
-          43px 47px;
-}
-
-.capture-area {
-    display: inline-block;
-    padding: 5px;
-    max-width: 100%;
+    max-width: 560px;
     margin: 0 auto;
-  border-radius: 16px;
-  background-color: #cc3f47;
-  background-image:
-          radial-gradient(circle at 30% 40%, #df878c 0 1.5px, rgba(223, 135, 140, 0.35) 2.5px, transparent 7px),
-          radial-gradient(circle at 80% 70%, #df878c 0 1.2px, rgba(223, 135, 140, 0.25) 2px, transparent 5px),
-          radial-gradient(circle at 70% 20%, #df878c 0 1px, transparent 1.6px),
-          radial-gradient(circle at 15% 75%, #df878c 0 1px, transparent 1.6px),
-          radial-gradient(circle at 45% 10%, rgba(223, 135, 140, 0.8) 0 0.8px, transparent 1.4px),
-          radial-gradient(circle at 55% 60%, rgba(223, 135, 140, 0.7) 0 0.7px, transparent 1.2px),
-          radial-gradient(circle at 85% 35%, rgba(223, 135, 140, 0.6) 0 0.6px, transparent 1.1px);
-  background-size:
-          263px 229px,
-          197px 173px,
-          137px 119px,
-          97px 113px,
-          79px 71px,
-          61px 67px,
-          43px 47px;
+    padding: 24px 5px;
+    text-align: center;
+
+    background-color: #cc3f47;
+    background-image:
+            radial-gradient(circle at 30% 40%, #df878c 0 1.5px, rgba(223, 135, 140, 0.35) 2.5px, transparent 7px),
+            radial-gradient(circle at 80% 70%, #df878c 0 1.2px, rgba(223, 135, 140, 0.25) 2px, transparent 5px),
+            radial-gradient(circle at 70% 20%, #df878c 0 1px, transparent 1.6px),
+            radial-gradient(circle at 15% 75%, #df878c 0 1px, transparent 1.6px),
+            radial-gradient(circle at 45% 10%, rgba(223, 135, 140, 0.8) 0 0.8px, transparent 1.4px),
+            radial-gradient(circle at 55% 60%, rgba(223, 135, 140, 0.7) 0 0.7px, transparent 1.2px),
+            radial-gradient(circle at 85% 35%, rgba(223, 135, 140, 0.6) 0 0.6px, transparent 1.1px);
+    background-size:
+            263px 229px,
+            197px 173px,
+            137px 119px,
+            97px 113px,
+            79px 71px,
+            61px 67px,
+            43px 47px;
 }
 
 h1 {
-  margin-bottom: 30px;
-  font-size: 50px;
+    margin-bottom: 30px;
+    font-size: 50px;
 }
 
 .hint {
-  color: black;
-  font-size: 20px;
-}
-
-.toolbar {
-  display: flex;
-  justify-content: center;
-  gap: 5px;
-}
-
-.toolbar .btn-secondary:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.grid {
-  display: grid;
-  gap: 10px;
-  max-width: 420px;
-  margin: 0 auto;
-}
-
-.cell {
-    min-height: 110px;
-    min-width: 110px;
-  aspect-ratio: 1;
-  background: #fff;
-  font-family: "Nunito", sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  padding: 6px;
-  transition: all 0.15s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  word-break: break-word;
-  overflow: hidden;
-  line-height: 1.1;
-
-  color: #1e293b;
-  border: 8px solid transparent;
-  border-radius: 25px;
-  background:
-          linear-gradient(#ffffff, #ffffff) padding-box,
-          linear-gradient(to right, #f85032 0%, #f16f5c 50%, #f6290c 51%, #f02f17 71%, #e73827 100%) border-box;
-}
-
-.cell:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(149 23 23);
-}
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 100;
-}
-
-.modal {
-  background: #cc3f47;
-  border-radius: 25px;
-  padding: 24px;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-}
-
-.modal h2 {
-  margin: 0 0 16px;
-  font-size: 1.25rem;
-}
-
-.modal textarea {
-  width: 100%;
-  padding: 12px;
-  border: 2px solid #d2d2d7;
-  border-radius: 12px;
-  font: inherit;
-  resize: vertical;
-  outline: none;
-  transition: border-color 0.15s;
-}
-
-.modal textarea:focus {
-  border-color: #f02f17;
-}
-
-.cell-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.cell-has-image {
-  padding: 0;
-  overflow: hidden;
-}
-
-.image-picker {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  max-height: 240px;
-  overflow-y: auto;
-  padding: 4px;
-}
-
-.image-option {
-  aspect-ratio: 1;
-  padding: 0;
-  border: 2px solid transparent;
-  border-radius: 12px;
-  background: #f5f5f7;
-  cursor: pointer;
-  overflow: hidden;
-  transition: all 0.15s;
-}
-
-.image-option img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.image-option:hover {
-  border-color: #17f029;
-  transform: scale(1.05);
-}
-
-.image-option-selected {
-  border-color: #17f029;
-  box-shadow: 0 0 0 2px rgb(23 227 0 / 0.3);
-}
-
-.actions {
-  display: flex;
-  justify-content: center;
-  gap: 5px;
-  margin-top: 16px;
-}
-
-.btn-primary,
-.btn-secondary,
-.clear-all,
-.scrn-btn,
-.upload-btn {
-  padding: 5px 5px;
-  border-radius: 10px;
-  border: none;
-  font: inherit;
-  font-weight: 500;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-
-.clear-all,
-.scrn-btn {
-  margin-top: 10px;
-}
-
-.btn-primary {
-  background: #f02f17;
-  color: #fff;
-}
-
-.btn-secondary,
-.upload-btn {
-  background: #f5f5f7;
-  color: #1d1d1f;
-}
-
-.upload-btn {
-    display: inline-block;
-    margin-top: 20px;
-}
-
-.btn-primary:hover,
-.btn-secondary:hover,
-.clear-all:hover,
-.scrn-btn:hover,
-.upload-btn:hover {
-  opacity: 0.85;
-}
-
-/* режим зачёркивания */
-.mode-active {
-    background: #f02f17;
-    color: #fff;
-}
-
-.cell-crossed {
-    position: relative;
-}
-
-.cell-crossed::before,
-.cell-crossed::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    background: #f02f17;
-    border-radius: 2px;
-    pointer-events: none;
-}
-
-.cell-crossed::before {
-    width: 80%;
-    height: 4px;
-    transform: rotate(45deg);
-}
-
-.cell-crossed::after {
-    width: 80%;
-    height: 4px;
-    transform: rotate(-45deg);
-}
-
-@media (max-width: 380px) {
-  .grid {
-    gap: 8px;
-  }
-
-  .cell {
-    font-size: 0.75rem;
-  }
+    color: black;
+    font-size: 20px;
 }
