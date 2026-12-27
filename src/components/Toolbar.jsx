@@ -11,7 +11,7 @@ export default function Toolbar({
     return (
         <div className={styles.toolbar}>
             <button
-                className={`${styles.clearAll} ${crossMode ? styles.modeActive : ''}`}
+                className={`${styles.crossBtn} ${crossMode ? styles.modeActive : ''}`}
                 onClick={onToggleCrossMode}
             >
                 {crossMode ? 'Выйти из зачёркивания' : 'Зачеркнуть ячейку'}

@@ -56,21 +56,26 @@ export default function Modal({
                 )}
 
                 <div className={styles.actions}>
-                    <button className={styles.btnSecondary} onClick={onClear}>
-                        Очистить
-                    </button>
-                    <button className={styles.btnSecondary} onClick={onClose}>
-                        Отмена
-                    </button>
-                    <button className={styles.btnPrimary} onClick={onSave}>
-                        Сохранить
-                    </button>
-                    <button
-                        className={styles.btnSecondary}
-                        onClick={() => setMode(mode === 'image' ? 'text' : 'image')}
-                    >
-                        {mode === 'image' ? 'Текст' : 'Картинка'}
-                    </button>
+                    <div className={styles.btnContainer}>
+                        <button
+                            className={styles.btnSecondary}
+                            onClick={() => setMode(mode === 'image' ? 'text' : 'image')}
+                        >
+                            {mode === 'image' ? 'Текст' : 'Картинка'}
+                        </button>
+                        <button className={styles.btnSecondary} onClick={onClear}>
+                            Очистить
+                        </button>
+                    </div>
+
+                    <div className={styles.btnContainer}>
+                        <button className={styles.btnClear} onClick={onClose}>
+                            Отмена
+                        </button>
+                        <button className={styles.btnPrimary} onClick={onSave}>
+                            Сохранить
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>

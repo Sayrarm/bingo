@@ -8,7 +8,9 @@
 .scrnBtn,
 .uploadBtn,
 .btnPrimary,
-.btnSecondary {
+.btnSecondary,
+.crossBtn {
+    max-width: 137px;
     padding: 5px 5px;
     border-radius: 10px;
     border: none;
@@ -19,8 +21,14 @@
 }
 
 .clearAll,
-.scrnBtn {
+.scrnBtn,
+.crossBtn {
     margin-top: 10px;
+}
+
+.crossBtn {
+    background: #f5f5f7;
+    color: #1d1d1f;
 }
 
 .btnPrimary {
@@ -36,7 +44,8 @@
 .clearAll:hover,
 .scrnBtn:hover,
 .btnPrimary:hover,
-.btnSecondary:hover {
+.btnSecondary:hover,
+.crossBtn:hover {
     opacity: 0.85;
 }
 
