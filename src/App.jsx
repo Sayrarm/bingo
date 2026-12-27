@@ -1,39 +1,16 @@
-import { useState, useEffect, useRef } from 'react'
-import { loadCells, saveCells, loadGallery, saveGallery } from './storage'
-import { fileToCompressedDataUrl } from './images'
+import { useState, useRef } from 'react'
+import { useCells } from './hooks/useCells.js'
+import { useGallery } from './hooks/useGallery.js'
+import { fileToCompressedDataUrl } from './utils/images.js'
+import Grid from './components/Grid.jsx'
+import Toolbar from './components/Toolbar.jsx'
+import Modal from './components/Modal.jsx'
 import './App.css'
-import ScreenshotButton from './ScreenshotButton'
-
-const COLS = 3
-const ROWS = 4
-const TOTAL = COLS * ROWS
-
-const initialCells = Array.from({ length: TOTAL }, (_, i) => ({
-    id: i,
-    text: '',
-    image: null,
-    crossed: false,
-}))
-
-function fontSizeFor(text) {
-    const len = text.length
-    if (len <= 12) return '1.5rem'
-    if (len <= 24) return '1rem'
-    if (len <= 40) return '0.8rem'
-    if (len <= 60) return '0.7rem'
-    return '0.65rem'
-}
 
 export default function App() {
-    const [cells, setCells] = useState(() => {
-        const saved = loadCells()
-        if (saved && saved.length === TOTAL) {
-            // подстраховка: у старых данных может не быть поля crossed
-            return saved.map((c) => ({ ...c, crossed: c.crossed ?? false }))
-        }
-        return initialCells
-    })
-    const [gallery, setGallery] = useState(() => loadGallery())
+    const { cells, toggleCross, setCellContent, clearCell, clearAll } = useCells()
+    const { gallery, addImage } = useGallery()
+
     const [activeId, setActiveId] = useState(null)
     const [draft, setDraft] = useState('')
     const [draftImage, setDraftImage] = useState(null)
@@ -41,28 +18,13 @@ export default function App() {
     const [crossMode, setCrossMode] = useState(false)
     const gridRef = useRef(null)
 
-    useEffect(() => {
-        saveCells(cells)
-    }, [cells])
-
-    useEffect(() => {
-        saveGallery(gallery)
-    }, [gallery])
+    const activeCell = activeId !== null ? cells.find((c) => c.id === activeId) : null
 
     const handleCellClick = (cell) => {
         if (crossMode) {
-            // режим зачёркивания: переключаем crossed, модалку не открываем
-            setCells((prev) =>
-                prev.map((c) =>
-                    c.id === cell.id ? { ...c, crossed: !c.crossed } : c
-                )
-            )
+            toggleCross(cell.id)
             return
         }
-        openModal(cell)
-    }
-
-    const openModal = (cell) => {
         setActiveId(cell.id)
         setDraft(cell.text)
         setDraftImage(cell.image)
@@ -75,29 +37,23 @@ export default function App() {
         setDraftImage(null)
     }
 
-    const save = () => {
-        setCells((prev) =>
-            prev.map((c) => {
-                if (c.id !== activeId) return c
-                if (mode === 'image') {
-                    return { ...c, text: '', image: draftImage }
-                }
-                return { ...c, text: draft.trim(), image: null }
-            })
-        )
+    const handleSave = () => {
+        if (mode === 'image') {
+            setCellContent(activeId, { text: '', image: draftImage })
+        } else {
+            setCellContent(activeId, { text: draft.trim(), image: null })
+        }
         closeModal()
     }
 
-    const clearCell = () => {
-        setCells((prev) =>
-            prev.map((c) => (c.id === activeId ? { ...c, text: '', image: null, crossed: false } : c))
-        )
+    const handleClear = () => {
+        clearCell(activeId)
         closeModal()
     }
 
-    const clearAll = () => {
+    const handleClearAll = () => {
         if (!confirm('Точно очистить все клетки?')) return
-        setCells(initialCells)
+        clearAll()
         setCrossMode(false)
     }
 
@@ -111,14 +67,12 @@ export default function App() {
                 src: dataUrl,
                 label: file.name,
             }
-            // добавляем в галерею и сразу выбираем
-            setGallery((prev) => [...prev, newImage])
+            addImage(newImage)
             setDraftImage(newImage)
         } catch (err) {
             console.error(err)
             alert('Не удалось загрузить картинку')
         } finally {
-            // сбрасываем input, чтобы можно было выбрать тот же файл повторно
             e.target.value = ''
         }
     }
@@ -131,108 +85,31 @@ export default function App() {
 
             <div ref={gridRef} className="capture-area">
                 <h1>BINGO</h1>
-
-                <div
-                    className="grid"
-                    style={{ gridTemplateColumns: `repeat(${COLS}, 1fr)` }}
-                >
-                    {cells.map((cell) => (
-                        <button
-                            key={cell.id}
-                            className={`cell ${cell.text || cell.image ? 'cell-filled' : ''} ${cell.image ? 'cell-has-image' : ''} ${cell.crossed ? 'cell-crossed' : ''}`}
-                            onClick={() => handleCellClick(cell)}
-                            style={{ fontSize: cell.text ? fontSizeFor(cell.text) : undefined }}
-                        >
-                            {cell.image ? (
-                                <img src={cell.image.src} alt={cell.image.label} className="cell-image" />
-                            ) : (
-                                cell.text
-                            )}
-                        </button>
-                    ))}
-                </div>
+                <Grid cells={cells} onCellClick={handleCellClick} />
             </div>
 
-            <div className="toolbar">
-                <button
-                    className={`clear-all ${crossMode ? 'mode-active' : ''}`}
-                    onClick={() => setCrossMode((v) => !v)}
-                >
-                    {crossMode ? 'Выйти из зачёркивания' : 'Зачеркнуть ячейку'}
-                </button>
+            <Toolbar
+                crossMode={crossMode}
+                onToggleCrossMode={() => setCrossMode((v) => !v)}
+                onClearAll={handleClearAll}
+                filledCount={filledCount}
+                gridRef={gridRef}
+            />
 
-                <button
-                    className="clear-all"
-                    onClick={clearAll}
-                    disabled={filledCount === 0}
-                >
-                    Очистить всё
-                </button>
-
-                <ScreenshotButton targetRef={gridRef} fileName="bingo.png" />
-            </div>
-
-            {activeId !== null && (
-                <div className="overlay" onClick={closeModal}>
-                    <div className="modal" onClick={(e) => e.stopPropagation()}>
-                        <h2>Заполнить клетку</h2>
-
-                        {mode === 'text' && (
-                            <textarea
-                                autoFocus
-                                value={draft}
-                                onChange={(e) => setDraft(e.target.value)}
-                                placeholder="Напиши что-нибудь..."
-                                rows={4}
-                            />
-                        )}
-
-                        {mode === 'image' && (
-                            <>
-                                <div className="image-picker">
-                                    {gallery.map((img) => (
-                                        <button
-                                            key={img.id}
-                                            className={`image-option ${draftImage?.id === img.id ? 'image-option-selected' : ''}`}
-                                            onClick={() => setDraftImage(img)}
-                                            title={img.label}
-                                        >
-                                            <img src={img.src} alt={img.label} />
-                                        </button>
-                                    ))}
-                                </div>
-
-                                <label className="upload-btn">
-                                    Выбрать из галереи
-                                    <input
-                                        type="file"
-                                        accept="image/*"
-                                        onChange={handleFileChange}
-                                        hidden
-                                    />
-                                </label>
-                            </>
-                        )}
-
-                        <div className="actions">
-                            <button className="btn-secondary" onClick={clearCell}>
-                                Очистить
-                            </button>
-                            <button className="btn-secondary" onClick={closeModal}>
-                                Отмена
-                            </button>
-                            <button className="btn-primary" onClick={save}>
-                                Сохранить
-                            </button>
-                            <button
-                                className="btn-secondary"
-                                onClick={() => setMode(mode === 'image' ? 'text' : 'image')}
-                            >
-                                {mode === 'image' ? 'Текст' : 'Картинка'}
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            {activeCell && (
+                <Modal
+                    mode={mode}
+                    setMode={setMode}
+                    draft={draft}
+                    setDraft={setDraft}
+                    draftImage={draftImage}
+                    setDraftImage={setDraftImage}
+                    gallery={gallery}
+                    onFileChange={handleFileChange}
+                    onSave={handleSave}
+                    onClear={handleClear}
+                    onClose={closeModal}
+                />
             )}
         </div>
     )
