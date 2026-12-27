@@ -27,6 +27,15 @@ body {
     backdrop-filter: blur(10px);
 }
 
+.capture-area {
+    display: inline-block;
+    padding: 5px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #EEAECA;
+    background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(164, 148, 233, 1) 100%);
+}
+
 h1 {
     margin-bottom: 30px;
     font-size: 50px;
