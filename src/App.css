@@ -6,28 +6,13 @@ body {
     margin: 0;
     font-family: "Nunito", sans-serif;
     font-weight: 600;
-    color: #1d1d1f;
+    color: var(--black);
 
-    --bg: #cc3f47;
-    --fg: #df878c;
-    --size: 100px;
-    background-color: var(--bg);
-    background-image:
-            radial-gradient(circle at 30% 40%, var(--fg) 0 1.5px, color-mix(in srgb, var(--fg) 35%, transparent) 2.5px, transparent 7px),
-            radial-gradient(circle at 80% 70%, var(--fg) 0 1.2px, color-mix(in srgb, var(--fg) 25%, transparent) 2px, transparent 5px),
-            radial-gradient(circle at 70% 20%, var(--fg) 0 1px, transparent 1.6px),
-            radial-gradient(circle at 15% 75%, var(--fg) 0 1px, transparent 1.6px),
-            radial-gradient(circle at 45% 10%, color-mix(in srgb, var(--fg) 80%, transparent) 0 0.8px, transparent 1.4px),
-            radial-gradient(circle at 55% 60%, color-mix(in srgb, var(--fg) 70%, transparent) 0 0.7px, transparent 1.2px),
-            radial-gradient(circle at 85% 35%, color-mix(in srgb, var(--fg) 60%, transparent) 0 0.6px, transparent 1.1px);
-    background-size:
-            calc(var(--size) * 2.63) calc(var(--size) * 2.29),
-            calc(var(--size) * 1.97) calc(var(--size) * 1.73),
-            calc(var(--size) * 1.37) calc(var(--size) * 1.19),
-            calc(var(--size) * 0.97) calc(var(--size) * 1.13),
-            calc(var(--size) * 0.79) calc(var(--size) * 0.71),
-            calc(var(--size) * 0.61) calc(var(--size) * 0.67),
-            calc(var(--size) * 0.43) calc(var(--size) * 0.47);
+    --black: #1d1d1f;
+    --bg: #EEAECA;
+    --bg-linear: radial-gradient(circle,rgba(238, 174, 202, 1) 0%, rgba(148, 187, 233, 1) 100%);
+    background: var(--bg);
+    background: var(--bg-linear);
 }
 
 .app {
@@ -36,23 +21,10 @@ body {
     padding: 24px 5px;
     text-align: center;
 
-    background-color: #cc3f47;
-    background-image:
-            radial-gradient(circle at 30% 40%, #df878c 0 1.5px, rgba(223, 135, 140, 0.35) 2.5px, transparent 7px),
-            radial-gradient(circle at 80% 70%, #df878c 0 1.2px, rgba(223, 135, 140, 0.25) 2px, transparent 5px),
-            radial-gradient(circle at 70% 20%, #df878c 0 1px, transparent 1.6px),
-            radial-gradient(circle at 15% 75%, #df878c 0 1px, transparent 1.6px),
-            radial-gradient(circle at 45% 10%, rgba(223, 135, 140, 0.8) 0 0.8px, transparent 1.4px),
-            radial-gradient(circle at 55% 60%, rgba(223, 135, 140, 0.7) 0 0.7px, transparent 1.2px),
-            radial-gradient(circle at 85% 35%, rgba(223, 135, 140, 0.6) 0 0.6px, transparent 1.1px);
-    background-size:
-            263px 229px,
-            197px 173px,
-            137px 119px,
-            97px 113px,
-            79px 71px,
-            61px 67px,
-            43px 47px;
+    background: #EEAECA;
+    background: radial-gradient(circle,rgba(238, 174, 202, 1) 0%, rgba(164, 148, 233, 1) 100%);
+    border: 1px solid var(--black);
+    backdrop-filter: blur(10px);
 }
 
 h1 {

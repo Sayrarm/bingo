@@ -10,7 +10,8 @@
 }
 
 .modal {
-    background: #cc3f47;
+    background: var(--bg);
+    background: var(--bg-linear);
     border-radius: 25px;
     padding: 24px;
     width: 100%;
@@ -32,10 +33,6 @@
     resize: vertical;
     outline: none;
     transition: border-color 0.15s;
-}
-
-.modal textarea:focus {
-    border-color: #f02f17;
 }
 
 .imagePicker {
