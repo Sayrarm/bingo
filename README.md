@@ -1,16 +1,32 @@
-# React + Vite
+# Bingo 3×4
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Бинго в браузере: сетка 3×4, в каждую клетку можно записать текст или поставить картинку, зачеркнуть клетку и сохранить скриншот всей карточки.
 
-Currently, two official plugins are available:
+## Демо
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+🔗 [https://sayrarm.github.io/bingo/](https://sayrarm.github.io/bingo/)
 
-## React Compiler
+## Возможности
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Сетка 3×4 (12 клеток)
+- Заполнение клетки текстом через модальное окно
+- Заполнение клетки картинкой из галереи (загруженные картинки хранятся в `localStorage`)
+- Кнопка "Зачеркнуть ячейку" — клик/тап по клетке ставит/убирает крестик
+- Кнопка "Очистить всё" - Очистка всех клеток сразу
+- Сохранение состояния в `localStorage` (текст, картинки, крестики)
+- Сохранение скриншота карточки в PNG (`html-to-image`)
+- Адаптивная вёрстка под мобильные устройства
 
-## Expanding the ESLint configuration
+## Стек
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- [Vite](https://vite.dev/) + [React](https://react.dev/)
+- CSS Modules для стилей компонентов
+- `html-to-image` для скриншотов
+- `localStorage` для сохранения данных на устройстве пользователя
+
+## Запуск локально
+(Требуется Node.js 20+ (для Vite 7 / React 19).)
+
+```bash
+npm install
+npm run dev
