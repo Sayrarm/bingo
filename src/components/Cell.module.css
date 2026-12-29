@@ -52,6 +52,7 @@
     position: absolute;
     inset: 0;
     margin: auto;
+    background: #f02f17;
     border-radius: 2px;
     pointer-events: none;
 }
