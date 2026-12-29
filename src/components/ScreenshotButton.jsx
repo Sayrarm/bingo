@@ -28,7 +28,7 @@ export default function ScreenshotButton({ targetRef, fileName = 'bingo.png' }) 
             const dataUrl = await toPng(node, {
                 cacheBust: true,
                 pixelRatio: 2,
-                backgroundColor: '#cc3f47',
+                backgroundColor: '#A494E9',
                 width,
                 height,
                 style: {

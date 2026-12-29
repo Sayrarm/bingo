@@ -21,8 +21,7 @@ body {
     padding: 24px 5px;
     text-align: center;
 
-    background: #EEAECA;
-    background: radial-gradient(circle,rgba(238, 174, 202, 1) 0%, rgba(164, 148, 233, 1) 100%);
+
     border: 1px solid var(--black);
     backdrop-filter: blur(10px);
 }
@@ -32,8 +31,7 @@ body {
     padding: 5px;
     max-width: 100%;
     margin: 0 auto;
-    background: #EEAECA;
-    background: radial-gradient(circle, rgba(238, 174, 202, 1) 0%, rgba(164, 148, 233, 1) 100%);
+
 }
 
 h1 {

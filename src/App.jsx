@@ -83,7 +83,8 @@ export default function App() {
         <div className="app">
             <p className="hint">Нажми на клетку, чтобы заполнить её</p>
 
-            <div ref={gridRef} className="capture-area">
+            <div ref={gridRef}
+                 className="capture-area">
                 <h1>BINGO</h1>
                 <Grid cells={cells} onCellClick={handleCellClick} />
             </div>
